@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipCraft</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">FFmpeg offline video &amp; MP3 editor</string>
+    <string name="mode_video_title">Video Editor</string>
+    <string name="mode_video_desc">Cut out sections, trim, and join videos via FFmpeg</string>
+    <string name="mode_mp3_title">Standalone MP3 Editor</string>
+    <string name="mode_mp3_desc">Cut out sections, trim, and join MP3 files via FFmpeg</string>
+    <string name="mode_video_audio_title">Video + Audio (MP3)</string>
+    <string name="mode_video_audio_desc">Cut video with an added MP3 track and volume mix</string>
+    <string name="mode_extract_mp3_title">Extract MP3 from Video</string>
+    <string name="mode_extract_mp3_desc">Extract sound from videos (whole or cut) and save as MP3</string>
+    <string name="recent_exports_title">Recent Exports</string>
+    <string name="recent_exports_empty">No exports yet. Choose a mode above to start editing.</string>
+    <string name="action_play">Play</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="remove_export_title">Remove from list?</string>
+    <string name="remove_export_body">This removes the item from Recent Exports. The file in Download stays untouched.</string>
+    <string name="error_no_app_to_open">No app found to open this file.</string>
+    <string name="cd_toggle_theme">Switch theme</string>
+    <string name="cd_open_readme">Guide / README</string>
+    <string name="cd_back">Back</string>
+    <string name="export_running_banner">Exporting %1$s (%2$d%%)</string>
+
+    <!-- Editor common -->
+    <string name="action_export">Save</string>
+    <string name="action_add_video">Add video</string>
+    <string name="action_add_mp3">Add MP3</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_open">Open</string>
+    <string name="editor_empty_video">Tap "Add video" below to open one or more videos from your phone.</string>
+    <string name="editor_empty_mp3">Tap "Add MP3" below to open one or more MP3 files from your phone.</string>
+
+    <!-- Tap-in-video & Red/Green Sliders -->
+    <string name="tap_hint_idle">Tap ON VIDEO: 1st = Cut from • 2nd = Cut to</string>
+    <string name="tap_hint_waiting_end">Cut from %1$s • Tap video again for Cut to</string>
+    <string name="tap_hint_ready">Marked %1$s – %2$s (Red = cut out, Green = stays)</string>
+    <string name="tap_mp3_hint_idle">Tap waveform: 1st = Cut from • 2nd = Cut to</string>
+    <string name="tap_mp3_hint_waiting_end">Cut from %1$s • Tap waveform again for Cut to</string>
+    <string name="extract_mp3_badge">MP3 audio output</string>
+    <string name="cut_mode_remove_middle">Cut out marked</string>
+    <string name="cut_mode_keep_middle">Keep only marked</string>
+    <string name="slider_from_start">From start: %1$s</string>
+    <string name="slider_from_end">End: %1$s (-%2$s from end)</string>
+    <string name="legend_stays">Stays</string>
+    <string name="legend_cuts">Cut out</string>
+    <string name="action_apply_cut">Apply cut</string>
+    <string name="action_reset_marks">Reset marks</string>
+    <string name="cut_applied_feedback">Cut applied (%1$s remaining)</string>
+    <string name="clips_strip_summary">%1$d parts  •  Output %2$s</string>
+
+    <!-- Tabs in Video + Audio -->
+    <string name="tab_video_track">Video Cut</string>
+    <string name="tab_audio_track">MP3 Music</string>
+
+    <!-- Unsaved dialog -->
+    <string name="unsaved_dialog_title">Leave editor?</string>
+    <string name="unsaved_dialog_body">Your current edits are not saved yet and will be discarded.</string>
+    <string name="unsaved_dialog_leave">Leave</string>
+    <string name="unsaved_dialog_stay">Stay</string>
+
+    <!-- Video + Audio overlay -->
+    <string name="audio_track_title">MP3 Audio Track</string>
+    <string name="audio_track_pick">Choose MP3 file</string>
+    <string name="audio_track_replace">Change MP3</string>
+    <string name="audio_track_remove">Remove</string>
+    <string name="audio_original_volume">Original video audio</string>
+    <string name="audio_mp3_volume">Added MP3 volume</string>
+    <string name="audio_mute_original">Mute video</string>
+    <string name="audio_offset_label">Start in video</string>
+    <string name="trim_start_label">MP3 start</string>
+    <string name="trim_end_label">MP3 end</string>
+
+    <!-- Export sheet -->
+    <string name="export_sheet_title">Save to Download</string>
+    <string name="export_filename_label">File name</string>
+    <string name="export_summary">Output duration: %1$s  •  Format: %2$s</string>
+    <string name="export_start_button">Export with FFmpeg</string>
+    <string name="export_progress_label">Processing with FFmpeg… %1$d%%</string>
+    <string name="export_success_title">Saved to Download</string>
+    <string name="export_error_title">Export failed</string>
+    <string name="error_no_audio_track">Selected video has no audio track.</string>
+    <string name="error_load_media">Could not open selected media file.</string>
+    <string name="error_storage_permission">Storage permission is required to save to Download on Android 8–9.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Media Export</string>
+    <string name="notif_channel_desc">Shows progress while exporting video or MP3 in the background</string>
+    <string name="notif_exporting_title">Exporting %1$s</string>
+    <string name="notif_export_done_title">Export complete</string>
+    <string name="notif_export_failed_title">Export failed</string>
+    <string name="notif_cancel_action">Cancel</string>
+
+    <!-- In-App README -->
+    <string name="readme_title">Guide &amp; README</string>
+    <string name="readme_intro_title">About ClipCraft</string>
+    <string name="readme_intro_body">ClipCraft is a 100% offline Android editor powered by FFmpeg. Your original phone videos and MP3 files are never modified; every exported result is saved straight to your phone\'s Download folder.</string>
+    <string name="readme_cutting_title">How to Cut (Tap in Video + Red/Green Sliders)</string>
+    <string name="readme_cutting_body">• Tap directly ON THE VIDEO (or waveform in MP3 mode): 1st tap marks "Cut from", 2nd tap marks "Cut to".\n• Green bar = parts that stay.\n• Red bar = parts that will be cut out.\n• Use the two sliders (From start and From end) to fine-tune both boundaries with live frame preview.\n• Toggle "Cut out marked" or "Keep only marked" depending on whether you want to remove the middle or trim the ends.\n• Tap "Apply cut" to make multiple cuts in one file, or tap "Save" right away to export via FFmpeg.</string>
+    <string name="readme_modes_title">4 Editing Modes</string>
+    <string name="readme_modes_body">1. Video Editor (MP4): Cut, trim, and join multiple phone videos (automatically matches the first video\'s orientation and size).\n2. Standalone MP3 Editor (MP3): Visual waveform cutting and joining of any MP3 files.\n3. Video + Audio (MP3): Cut video and add an MP3 soundtrack with start offset, MP3 trim, and volume sliders for original audio &amp; music.\n4. Extract MP3 from Video (MP3): Open a video (optionally trim or cut out parts) and save its audio track directly as an MP3 file.</string>
+    <string name="readme_tips_title">Background Export, Theme &amp; Language</string>
+    <string name="readme_tips_body">• Export runs in the background with live progress in your notification bar.\n• Switch Light / Dark / System theme and CZ ↔ EN language anytime using the buttons at the top of the Home screen.\n• Recent Exports let you play, share, or remove your latest saved files.</string>
+</resources>

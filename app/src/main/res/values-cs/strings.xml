@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipCraft</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">Rychlý offline střih videa a MP3 (FFmpeg)</string>
+    <string name="mode_video_title">Střih videa</string>
+    <string name="mode_video_desc">Vystřižení úseků, ořez a spojení videí přes FFmpeg</string>
+    <string name="mode_mp3_title">Samostatný MP3 editor</string>
+    <string name="mode_mp3_desc">Vystřižení úseků, ořez a spojení MP3 přes FFmpeg</string>
+    <string name="mode_video_audio_title">Video + zvuk (MP3)</string>
+    <string name="mode_video_audio_desc">Střih videa s přidáním MP3 stopy a vyvážením hlasitosti</string>
+    <string name="mode_extract_mp3_title">Extraktor MP3 z videa</string>
+    <string name="mode_extract_mp3_desc">Vytáhne zvuk z videí (celý nebo vystřižený) a uloží jako MP3</string>
+    <string name="recent_exports_title">Poslední exporty</string>
+    <string name="recent_exports_empty">Zatím žádné exporty. Vyber režim výše a začni stříhat.</string>
+    <string name="action_play">Přehrát</string>
+    <string name="action_share">Sdílet</string>
+    <string name="action_delete">Smazat</string>
+    <string name="action_remove">Odebrat</string>
+    <string name="remove_export_title">Odebrat ze seznamu?</string>
+    <string name="remove_export_body">Položka zmizí ze seznamu Poslední exporty. Soubor ve složce Download zůstane zachován.</string>
+    <string name="error_no_app_to_open">Nebyla nalezena žádná aplikace pro otevření souboru.</string>
+    <string name="cd_toggle_theme">Přepnout motiv</string>
+    <string name="cd_open_readme">Nápověda / README</string>
+    <string name="cd_back">Zpět</string>
+    <string name="export_running_banner">Exportuji %1$s (%2$d%%)</string>
+
+    <!-- Editor common -->
+    <string name="action_export">Uložit</string>
+    <string name="action_add_video">Přidat video</string>
+    <string name="action_add_mp3">Přidat MP3</string>
+    <string name="action_undo">Zpět</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_done">Hotovo</string>
+    <string name="action_open">Otevřít</string>
+    <string name="editor_empty_video">Klepni dole na „Přidat video“ a vyber jedno nebo více videí z mobilu.</string>
+    <string name="editor_empty_mp3">Klepni dole na „Přidat MP3“ a vyber jeden nebo více MP3 souborů.</string>
+
+    <!-- Tap-in-video & Red/Green Sliders -->
+    <string name="tap_hint_idle">Klepni DO VIDEA: 1. Odsud vystřihnout • 2. Podsud</string>
+    <string name="tap_hint_waiting_end">Odsud: %1$s • Klepni do videa pro Podsud</string>
+    <string name="tap_hint_ready">Výřez %1$s – %2$s (červeně = pryč, zeleně = zůstane)</string>
+    <string name="tap_mp3_hint_idle">Klepni na křivku: 1. Odsud • 2. Podsud</string>
+    <string name="tap_mp3_hint_waiting_end">Odsud: %1$s • Klepni na křivku pro Podsud</string>
+    <string name="extract_mp3_badge">Výstup jen zvuk (MP3)</string>
+    <string name="cut_mode_remove_middle">Vystřihnout červené</string>
+    <string name="cut_mode_keep_middle">Ponechat jen výběr</string>
+    <string name="slider_from_start">Ze začátku: %1$s</string>
+    <string name="slider_from_end">Konec: %1$s (-%2$s od konce)</string>
+    <string name="legend_stays">Zůstane</string>
+    <string name="legend_cuts">Vystřihne se</string>
+    <string name="action_apply_cut">Vystřihnout</string>
+    <string name="action_reset_marks">Zrušit značky</string>
+    <string name="cut_applied_feedback">Úsek vystřižen (zbývá %1$s)</string>
+    <string name="clips_strip_summary">Částí: %1$d  •  Výsledek %2$s</string>
+
+    <!-- Tabs in Video + Audio -->
+    <string name="tab_video_track">Střih videa</string>
+    <string name="tab_audio_track">Hudba (MP3)</string>
+
+    <!-- Unsaved dialog -->
+    <string name="unsaved_dialog_title">Opustit editor?</string>
+    <string name="unsaved_dialog_body">Aktuální úpravy ještě nejsou uložené a budou zahozeny.</string>
+    <string name="unsaved_dialog_leave">Opustit</string>
+    <string name="unsaved_dialog_stay">Zůstat</string>
+
+    <!-- Video + Audio overlay -->
+    <string name="audio_track_title">Zvuková stopa (MP3)</string>
+    <string name="audio_track_pick">Vybrat MP3 soubor</string>
+    <string name="audio_track_replace">Změnit MP3</string>
+    <string name="audio_track_remove">Odebrat</string>
+    <string name="audio_original_volume">Původní zvuk videa</string>
+    <string name="audio_mp3_volume">Hlasitost přidaného MP3</string>
+    <string name="audio_mute_original">Ztlumit video</string>
+    <string name="audio_offset_label">Začátek ve videu</string>
+    <string name="trim_start_label">Začátek MP3</string>
+    <string name="trim_end_label">Konec MP3</string>
+
+    <!-- Export sheet -->
+    <string name="export_sheet_title">Uložit do Download</string>
+    <string name="export_filename_label">Název souboru</string>
+    <string name="export_summary">Výsledná délka: %1$s  •  Formát: %2$s</string>
+    <string name="export_start_button">Vytvořit přes FFmpeg</string>
+    <string name="export_progress_label">Zpracovávám (FFmpeg)… %1$d%%</string>
+    <string name="export_success_title">Uloženo do Download</string>
+    <string name="export_error_title">Export selhal</string>
+    <string name="error_no_audio_track">Vybrané video neobsahuje žádnou zvukovou stopu.</string>
+    <string name="error_load_media">Vybraný mediální soubor se nepodařilo načíst.</string>
+    <string name="error_storage_permission">Na Androidu 8–9 je pro uložení do Download potřeba oprávnění k úložišti.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Export médií</string>
+    <string name="notif_channel_desc">Zobrazuje průběh exportu videa nebo MP3 na pozadí</string>
+    <string name="notif_exporting_title">Exportuji %1$s</string>
+    <string name="notif_export_done_title">Export dokončen</string>
+    <string name="notif_export_failed_title">Export selhal</string>
+    <string name="notif_cancel_action">Zrušit</string>
+
+    <!-- In-App README -->
+    <string name="readme_title">Nápověda &amp; README</string>
+    <string name="readme_intro_title">O aplikaci ClipCraft</string>
+    <string name="readme_intro_body">ClipCraft je 100% offline Android editor poháněný enginem FFmpeg. Původní videa a MP3 v telefonu zůstávají vždy beze změny; každý výsledek se ukládá přímo do složky Download.</string>
+    <string name="readme_cutting_title">Jak stříhat (dotyk ve videu + červeno-zelené posuvníky)</string>
+    <string name="readme_cutting_body">• Klepni přímo DO VIDEA (u MP3 na zvukovou křivku): 1. dotyk nastaví „Odsud vystřihnout“, 2. dotyk nastaví „Podsud“.\n• Zelená část na pruhu = úseky, které zůstanou.\n• Červená část na pruhu = úseky, které se vystřihnou.\n• Pomocí dvou posuvníků (Ze začátku a Z konce) hranice přesně doladíš s živým náhledem.\n• Přepínačem „Vystřihnout červené“ / „Ponechat jen výběr“ zvolíš, zda vyhodíš střed nebo ořízneš kraje.\n• Tlačítkem „Vystřihnout“ výřez potvrdíš (můžeš tak vyřezat i více míst za sebou), nebo rovnou klepni na „Uložit“.</string>
+    <string name="readme_modes_title">4 režimy editoru</string>
+    <string name="readme_modes_body">1. Střih videa (MP4): Vystřižení úseků, ořez a spojení více videí (velikost a otočení se automaticky přizpůsobí prvnímu videu).\n2. Samostatný MP3 editor (MP3): Vystřižení a spojení libovolných MP3 souborů s přehlednou křivkou zvuku.\n3. Video + zvuk (MP3): Střih videa s přidáním hudby na pozadí, posunem začátku a vyvážením hlasitosti originálu i MP3.\n4. Extraktor MP3 z videa (MP3): Načte video (volitelně ho zkrátíš nebo vystřihneš části) a uloží jeho zvukovou stopu rovnou jako MP3.</string>
+    <string name="readme_tips_title">Export na pozadí, motiv a jazyk</string>
+    <string name="readme_tips_body">• Export běží na pozadí s ukazatelem postupu v notifikační liště.\n• Světlý / tmavý / systémový motiv i jazyk CZ ↔ EN přepneš kdykoli v horní liště domovské obrazovky.\n• V sekci Poslední exporty můžeš uložené soubory hned přehrát, sdílet nebo odebrat.</string>
+</resources>
