@@ -12,7 +12,7 @@ Nejnovější podepsané release APK si stáhneš přímo z GitHub Releases:
 
 ➡️ **[Stáhnout nejnovější ClipCraft APK](https://github.com/PatrikKM/ClipCraft/releases/latest)**
 
-1. Stáhni soubor `ClipCraft-v2.3.0.apk` do telefonu.
+1. Stáhni soubor `ClipCraft-v2.3.1.apk` do telefonu.
 2. Otevři stažený soubor a případně povol instalaci aplikací z neznámých zdrojů pro svůj prohlížeč / správce souborů.
 3. Spusť **ClipCraft** — aplikace funguje zcela offline a nevyžaduje žádné účty ani připojení k internetu.
 

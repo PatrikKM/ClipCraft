@@ -12,7 +12,7 @@ Download the latest signed release APK directly from GitHub Releases:
 
 ➡️ **[Download latest ClipCraft APK](https://github.com/PatrikKM/ClipCraft/releases/latest)**
 
-1. Download `ClipCraft-v2.3.0.apk` to your Android device.
+1. Download `ClipCraft-v2.3.1.apk` to your Android device.
 2. Open the downloaded file and allow installing apps from unknown sources for your browser / file manager if prompted.
 3. Launch **ClipCraft** — it runs 100% offline with no accounts or internet access required.
 

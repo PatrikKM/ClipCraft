@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn as Media3OptIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -321,19 +323,29 @@ fun AiEditScreen(
             }
 
             item(key = "preview_card") {
-                Box(
-                    modifier = Modifier
+                val seg = selectedSegment
+                val boxModifier = if (seg == null) {
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 210.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(Color.Black)
+                        .clickable { pickVideoLauncher.launch(arrayOf("video/*")) }
+                } else {
+                    Modifier
                         .fillMaxWidth()
                         .height(210.dp)
                         .clip(RoundedCornerShape(18.dp))
-                        .background(Color.Black),
+                        .background(Color.Black)
+                }
+                Box(
+                    modifier = boxModifier,
                     contentAlignment = Alignment.Center
                 ) {
-                    val seg = selectedSegment
                     if (seg == null) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.padding(20.dp)
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.AutoAwesome,
@@ -432,7 +444,18 @@ fun AiEditScreen(
 
             when (val state = uiState) {
                 is AiEditUiState.Idle -> {
-                    if (selectedSegment != null) {
+                    if (selectedSegment == null) {
+                        item(key = "add_video_idle") {
+                            Button(
+                                onClick = { pickVideoLauncher.launch(arrayOf("video/*")) },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(stringResource(R.string.action_add_video))
+                            }
+                        }
+                    } else {
                         item(key = "reanalyze_idle") {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
