@@ -7,7 +7,25 @@ enum class EditorMode {
     VIDEO,
     MP3,
     VIDEO_AUDIO,
-    EXTRACT_MP3
+    EXTRACT_MP3,
+    AI_EDIT
+}
+
+data class VideoEnhancement(
+    val brightness: Float = 0f,
+    val contrast: Float = 1.0f,
+    val saturation: Float = 1.0f,
+    val unsharpEnabled: Boolean = false,
+    val normalizeAudio: Boolean = false,
+    val fadeInOutMs: Long = 0L
+) {
+    val hasEqFilter: Boolean
+        get() = kotlin.math.abs(brightness) >= 0.01f ||
+            kotlin.math.abs(contrast - 1f) >= 0.01f ||
+            kotlin.math.abs(saturation - 1f) >= 0.01f
+
+    val hasVideoFilter: Boolean
+        get() = hasEqFilter || unsharpEnabled || fadeInOutMs > 0L
 }
 
 enum class SelectionCutMode {
@@ -65,6 +83,7 @@ data class TimelineState(
     val segments: List<MediaSegment> = emptyList(),
     val selectedSegmentId: String? = null,
     val audioOverlay: AudioOverlayState? = null,
+    val enhancement: VideoEnhancement? = null,
     val canUndo: Boolean = false
 ) {
     val totalDurationMs: Long

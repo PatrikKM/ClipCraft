@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.Audiotrack
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.DarkMode
@@ -290,6 +291,18 @@ fun HomeScreen(
                 )
             }
 
+            item(key = "mode_ai_edit") {
+                ModeSelectionCard(
+                    title = stringResource(R.string.mode_ai_edit_title),
+                    description = stringResource(R.string.mode_ai_edit_desc),
+                    icon = Icons.Rounded.AutoAwesome,
+                    accentColor = Color(0xFFB45309),
+                    containerColor = Color(0xFFFEF3C7),
+                    badgeText = stringResource(R.string.badge_experimental),
+                    onClick = { onOpenMode(EditorMode.AI_EDIT) }
+                )
+            }
+
             item(key = "recent_header") {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -354,6 +367,7 @@ private fun ModeSelectionCard(
     icon: ImageVector,
     accentColor: Color,
     containerColor: Color,
+    badgeText: String? = null,
     onClick: () -> Unit
 ) {
     Card(
@@ -385,11 +399,30 @@ private fun ModeSelectionCard(
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (badgeText != null) {
+                        Surface(
+                            color = Color(0xFFFEF3C7),
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text(
+                                text = badgeText,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFF92400E),
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = description,
@@ -424,6 +457,7 @@ private fun RecentExportCard(
                 EditorMode.MP3 -> Icons.Rounded.Audiotrack
                 EditorMode.VIDEO_AUDIO -> Icons.Rounded.MusicVideo
                 EditorMode.EXTRACT_MP3 -> Icons.Rounded.AudioFile
+                EditorMode.AI_EDIT -> Icons.Rounded.AutoAwesome
             }
             Box(
                 modifier = Modifier

@@ -4,6 +4,7 @@ import com.clipcraft.editor.domain.model.AudioOverlayState
 import com.clipcraft.editor.domain.model.EditorMode
 import com.clipcraft.editor.domain.model.MediaSegment
 import com.clipcraft.editor.domain.model.TimelineState
+import com.clipcraft.editor.domain.model.VideoEnhancement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -177,5 +178,37 @@ class FfmpegCommandBuilderTest {
             segments = listOf(MediaSegment("s1", "uri://v", "v.mp4", 5_000L, 2_000L, 2_000L))
         )
         FfmpegCommandBuilder.buildVideoArgs(state, mapOf("uri://v" to "saf:1"), "/tmp/out.mp4")
+    }
+
+    @Test
+    fun buildVideoArgs_applies_ai_enhancement_filters_and_skips_loudnorm_on_silent_video() {
+        val withAudio = TimelineState(
+            mode = EditorMode.AI_EDIT,
+            segments = listOf(MediaSegment("s1", "uri://v", "v.mp4", 10_000L, 0L, 10_000L, 1920, 1080, hasAudio = true)),
+            enhancement = VideoEnhancement(
+                brightness = 0.08f,
+                contrast = 1.08f,
+                saturation = 1.05f,
+                unsharpEnabled = true,
+                normalizeAudio = true,
+                fadeInOutMs = 300L
+            )
+        )
+        val args = FfmpegCommandBuilder.buildVideoArgs(withAudio, mapOf("uri://v" to "saf:1"), "/tmp/ai.mp4").toList()
+        val fc = args[args.indexOf("-filter_complex") + 1]
+        assertTrue(fc.contains("eq=brightness=0.08:contrast=1.08:saturation=1.05"))
+        assertTrue(fc.contains("unsharp=5:5:0.45:5:5:0.0"))
+        assertTrue(fc.contains("fade=t=in:st=0:d=0.300"))
+        assertTrue(fc.contains("fade=t=out:st=9.700:d=0.300"))
+        assertTrue(fc.contains("loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"))
+        assertEquals("[vfinal]", args[args.indexOf("-map") + 1])
+        assertTrue(args.contains("[afinal]"))
+
+        val silent = withAudio.copy(
+            segments = listOf(MediaSegment("s1", "uri://v", "v.mp4", 10_000L, 0L, 10_000L, 1920, 1080, hasAudio = false))
+        )
+        val silentArgs = FfmpegCommandBuilder.buildVideoArgs(silent, mapOf("uri://v" to "saf:1"), "/tmp/ai_silent.mp4").toList()
+        val silentFc = silentArgs[silentArgs.indexOf("-filter_complex") + 1]
+        assertTrue(!silentFc.contains("loudnorm"))
     }
 }

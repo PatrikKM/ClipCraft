@@ -12,7 +12,7 @@ Nejnovější podepsané release APK si stáhneš přímo z GitHub Releases:
 
 ➡️ **[Stáhnout nejnovější ClipCraft APK](https://github.com/PatrikKM/ClipCraft/releases/latest)**
 
-1. Stáhni soubor `ClipCraft-v2.2.0.apk` do telefonu.
+1. Stáhni soubor `ClipCraft-v2.3.0.apk` do telefonu.
 2. Otevři stažený soubor a případně povol instalaci aplikací z neznámých zdrojů pro svůj prohlížeč / správce souborů.
 3. Spusť **ClipCraft** — aplikace funguje zcela offline a nevyžaduje žádné účty ani připojení k internetu.
 
@@ -29,11 +29,12 @@ Nejnovější podepsané release APK si stáhneš přímo z GitHub Releases:
   - **Posuvník 1 (Ze začátku)** a **Posuvník 2 (Z konce)** dovolují přesné doladění obou hranic s živým náhledem snímku (u druhého posuvníku se zobrazuje i vzdálenost od konce).
   - Přepínačem **Vystřihnout červené** / **Ponechat jen výběr** si zvolíš, zda chceš vyhodit střed nebo oříznout kraje.
 
-### 4 režimy z domovské obrazovky (plus Nápověda/README přímo v aplikaci přes ikonu `?`)
+### 5 režimů z domovské obrazovky (plus Nápověda/README přímo v aplikaci přes ikonu `?`)
 1. **Střih videa (MP4)** – vystřižení úseků, ořez a spojení více videí přes `FFmpeg` (`libx264` + `aac`, automatické srovnání SAR a letterbox podle prvního videa).
 2. **Samostatný MP3 editor (MP3)** – vizuální křivka zvuku (včetně streamovaného vzorkování pro velké soubory), vystřižení úseků, ořez a spojení libovolných MP3 souborů přes `FFmpeg` (`libmp3lame`).
 3. **Video + zvuk (MP3)** – střih videa s přidáním samostatné MP3 hudební stopy, posunem začátku, ořezem MP3, vyvážením hlasitosti originálu i hudby a možností ztlumení původního zvuku videa.
 4. **Extraktor MP3 z videa (MP3)** – vytáhne zvuk z videí (celý nebo jen vybraný/sestříhaný úsek) a uloží ho jako MP3 do složky `Download`.
+5. **AI střih (`EXPERIMENTÁLNÍ`, 100% offline / bez API)** – lokálně přes `FFmpeg` analyzuje ticho, černé snímky, zamrzlé záběry, expozici/barvy a hlasitost; před sestříháním přehledně vypíše všechny plánované kroky (každý lze zapnout/vypnout) a uloží novou kopii bez zásahu do originálu.
 
 ---
 

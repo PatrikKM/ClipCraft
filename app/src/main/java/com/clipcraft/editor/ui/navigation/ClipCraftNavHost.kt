@@ -13,6 +13,8 @@ import com.clipcraft.editor.data.AppLanguage
 import com.clipcraft.editor.data.AppPreferences
 import com.clipcraft.editor.data.RecentExportsRepository
 import com.clipcraft.editor.domain.model.EditorMode
+import com.clipcraft.editor.ui.ai.AiEditScreen
+import com.clipcraft.editor.ui.ai.AiEditViewModel
 import com.clipcraft.editor.ui.editor.EditorViewModel
 import com.clipcraft.editor.ui.editor.Mp3EditorScreen
 import com.clipcraft.editor.ui.editor.VideoEditorScreen
@@ -66,24 +68,49 @@ fun ClipCraftNavHost(
         ) { backStackEntry ->
             val modeName = backStackEntry.arguments?.getString("mode") ?: EditorMode.VIDEO.name
             val mode = EditorMode.entries.firstOrNull { it.name == modeName } ?: EditorMode.VIDEO
-            val editorVm: EditorViewModel = viewModel(
-                key = "editor_${mode.name}",
-                factory = object : ViewModelProvider.Factory {
-                    @Suppress("UNCHECKED_CAST")
-                    override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                        EditorViewModel(mode, recentExportsRepository) as T
+            when (mode) {
+                EditorMode.AI_EDIT -> {
+                    val aiVm: AiEditViewModel = viewModel(
+                        key = "editor_AI_EDIT",
+                        factory = object : ViewModelProvider.Factory {
+                            @Suppress("UNCHECKED_CAST")
+                            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                                AiEditViewModel(recentExportsRepository) as T
+                        }
+                    )
+                    AiEditScreen(
+                        viewModel = aiVm,
+                        onNavigateBack = { navController.popBackStack() }
+                    )
                 }
-            )
-            if (mode == EditorMode.MP3) {
-                Mp3EditorScreen(
-                    viewModel = editorVm,
-                    onNavigateBack = { navController.popBackStack() }
-                )
-            } else {
-                VideoEditorScreen(
-                    viewModel = editorVm,
-                    onNavigateBack = { navController.popBackStack() }
-                )
+                EditorMode.MP3 -> {
+                    val editorVm: EditorViewModel = viewModel(
+                        key = "editor_${mode.name}",
+                        factory = object : ViewModelProvider.Factory {
+                            @Suppress("UNCHECKED_CAST")
+                            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                                EditorViewModel(mode, recentExportsRepository) as T
+                        }
+                    )
+                    Mp3EditorScreen(
+                        viewModel = editorVm,
+                        onNavigateBack = { navController.popBackStack() }
+                    )
+                }
+                else -> {
+                    val editorVm: EditorViewModel = viewModel(
+                        key = "editor_${mode.name}",
+                        factory = object : ViewModelProvider.Factory {
+                            @Suppress("UNCHECKED_CAST")
+                            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                                EditorViewModel(mode, recentExportsRepository) as T
+                        }
+                    )
+                    VideoEditorScreen(
+                        viewModel = editorVm,
+                        onNavigateBack = { navController.popBackStack() }
+                    )
+                }
             }
         }
     }

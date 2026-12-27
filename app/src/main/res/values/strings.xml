@@ -12,6 +12,9 @@
     <string name="mode_video_audio_desc">Cut video with an added MP3 track and volume mix</string>
     <string name="mode_extract_mp3_title">Extract MP3 from Video</string>
     <string name="mode_extract_mp3_desc">Extract sound from videos (whole or cut) and save as MP3</string>
+    <string name="mode_ai_edit_title">AI Auto-Edit</string>
+    <string name="mode_ai_edit_desc">Analyzes your video offline, explains planned steps, and auto-edits it</string>
+    <string name="badge_experimental">EXPERIMENTAL</string>
     <string name="recent_exports_title">Recent Exports</string>
     <string name="recent_exports_empty">No exports yet. Choose a mode above to start editing.</string>
     <string name="action_play">Play</string>
@@ -104,7 +107,50 @@
     <string name="readme_cutting_title">How to Cut (Tap in Video + Red/Green Sliders)</string>
     <string name="readme_cutting_body">• Tap directly ON THE VIDEO (or waveform in MP3 mode): 1st tap marks "Cut from", 2nd tap marks "Cut to".\n• Green bar = parts that stay.\n• Red bar = parts that will be cut out.\n• Use the two sliders (From start and From end) to fine-tune both boundaries with live frame preview.\n• Toggle "Cut out marked" or "Keep only marked" depending on whether you want to remove the middle or trim the ends.\n• Tap "Apply cut" to make multiple cuts in one file, or tap "Save" right away to export via FFmpeg.</string>
     <string name="readme_modes_title">4 Editing Modes</string>
-    <string name="readme_modes_body">1. Video Editor (MP4): Cut, trim, and join multiple phone videos (automatically matches the first video\'s orientation and size).\n2. Standalone MP3 Editor (MP3): Visual waveform cutting and joining of any MP3 files.\n3. Video + Audio (MP3): Cut video and add an MP3 soundtrack with start offset, MP3 trim, and volume sliders for original audio &amp; music.\n4. Extract MP3 from Video (MP3): Open a video (optionally trim or cut out parts) and save its audio track directly as an MP3 file.</string>
+    <string name="readme_modes_body">1. Video Editor (MP4): Cut, trim, and join multiple phone videos (automatically matches the first video\'s orientation and size).\n2. Standalone MP3 Editor (MP3): Visual waveform cutting and joining of any MP3 files.\n3. Video + Audio (MP3): Cut video and add an MP3 soundtrack with start offset, MP3 trim, and volume sliders for original audio &amp; music.\n4. Extract MP3 from Video (MP3): Open a video (optionally trim or cut out parts) and save its audio track directly as an MP3 file.\n5. AI Auto-Edit (Experimental, 100% offline): Analyzes silence, black frames, static freezes, exposure, and loudness locally with FFmpeg (no API), explains every planned step, lets you toggle each step, and exports a new copy while keeping the original untouched.</string>
     <string name="readme_tips_title">Background Export, Theme &amp; Language</string>
     <string name="readme_tips_body">• Export runs in the background with live progress in your notification bar.\n• Switch Light / Dark / System theme and CZ ↔ EN language anytime using the buttons at the top of the Home screen.\n• Recent Exports let you play, share, or remove your latest saved files.</string>
+
+    <!-- AI Auto-Edit (Experimental, offline) -->
+    <string name="ai_offline_notice">100% offline (no API) • Original file remains untouched</string>
+    <string name="ai_pick_video_hint">Pick a video from your phone. ClipCraft will analyze it locally and propose edits before cutting anything.</string>
+    <string name="ai_change_video">Change video</string>
+    <string name="ai_reanalyze">Analyze again</string>
+    <string name="ai_preset_label">Editing style</string>
+    <string name="ai_preset_balanced">Balanced</string>
+    <string name="ai_preset_dynamic">Dynamic</string>
+    <string name="ai_preset_cleanup">Clean-up</string>
+    <string name="ai_analyzing_title">Analyzing video locally…</string>
+    <string name="ai_stage_loading">Reading video metadata…</string>
+    <string name="ai_stage_audio">Scanning audio silence &amp; loudness…</string>
+    <string name="ai_stage_visual">Detecting black frames, freezes &amp; scene cuts…</string>
+    <string name="ai_stage_color">Sampling exposure &amp; color balance…</string>
+    <string name="ai_stage_plan">Building step-by-step edit plan…</string>
+    <string name="ai_plan_header">Planned AI Steps (before cutting)</string>
+    <string name="ai_plan_subtitle">Review and toggle any step below before exporting a new copy.</string>
+    <string name="ai_summary_title">Edit Preview Summary</string>
+    <string name="ai_summary_stats">%1$s → %2$s (-%3$d%%)</string>
+    <string name="ai_summary_clips">Output parts: %1$d</string>
+    <string name="ai_scenes_detected">Scene cuts detected: %1$d</string>
+    <string name="ai_guardrail_notice">Safety guardrail active: proposed cuts would remove too much of the video, so the full clip is kept intact.</string>
+    <string name="ai_step_black_title">Remove black frames</string>
+    <string name="ai_step_black_desc">Detected %1$d dark/black section(s) totaling %2$s.</string>
+    <string name="ai_step_silence_title">Trim long silences</string>
+    <string name="ai_step_silence_desc">Detected %1$d quiet section(s) totaling %2$s (keeps speech padding).</string>
+    <string name="ai_step_freeze_title">Remove static freezes</string>
+    <string name="ai_step_freeze_desc">Detected %1$d frozen/unchanged section(s) totaling %2$s.</string>
+    <string name="ai_step_color_title">Balance exposure &amp; color</string>
+    <string name="ai_step_color_desc">Brightness %1$+.0f%% • Contrast %2$.2f× • Saturation %3$.2f×</string>
+    <string name="ai_step_sharpen_title">Subtle detail sharpening</string>
+    <string name="ai_step_sharpen_desc">Applies a gentle FFmpeg unsharp filter for crisper handheld footage.</string>
+    <string name="ai_step_loudnorm_title">Normalize audio loudness</string>
+    <string name="ai_step_loudnorm_desc">Levels audio to -16 LUFS (measured mean %1$.1f dB, peak %2$.1f dB).</string>
+    <string name="ai_step_fades_title">Add smooth intro &amp; outro fades</string>
+    <string name="ai_step_fades_desc">Adds subtle %1$d ms fade-in and fade-out transitions for video and audio.</string>
+    <string name="ai_step_clean_title">Video already looks clean</string>
+    <string name="ai_step_clean_desc">No major silence, black frames, or exposure issues detected. Original pacing is preserved.</string>
+    <string name="ai_ranges_preview">Cut ranges: %1$s</string>
+    <string name="ai_apply_and_save">Apply AI edit &amp; save</string>
+    <string name="ai_error_analysis">Could not analyze the selected video locally.</string>
+    <string name="ai_unsaved_leave_body">Your current AI analysis and proposed edit plan will be discarded. Your original video stays untouched.</string>
 </resources>

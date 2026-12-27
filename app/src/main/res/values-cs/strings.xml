@@ -12,6 +12,9 @@
     <string name="mode_video_audio_desc">Střih videa s přidáním MP3 stopy a vyvážením hlasitosti</string>
     <string name="mode_extract_mp3_title">Extraktor MP3 z videa</string>
     <string name="mode_extract_mp3_desc">Vytáhne zvuk z videí (celý nebo vystřižený) a uloží jako MP3</string>
+    <string name="mode_ai_edit_title">AI střih</string>
+    <string name="mode_ai_edit_desc">Offline analýza videa, popis plánovaných kroků a automatický sestřih</string>
+    <string name="badge_experimental">EXPERIMENTÁLNÍ</string>
     <string name="recent_exports_title">Poslední exporty</string>
     <string name="recent_exports_empty">Zatím žádné exporty. Vyber režim výše a začni stříhat.</string>
     <string name="action_play">Přehrát</string>
@@ -104,7 +107,50 @@
     <string name="readme_cutting_title">Jak stříhat (dotyk ve videu + červeno-zelené posuvníky)</string>
     <string name="readme_cutting_body">• Klepni přímo DO VIDEA (u MP3 na zvukovou křivku): 1. dotyk nastaví „Odsud vystřihnout“, 2. dotyk nastaví „Podsud“.\n• Zelená část na pruhu = úseky, které zůstanou.\n• Červená část na pruhu = úseky, které se vystřihnou.\n• Pomocí dvou posuvníků (Ze začátku a Z konce) hranice přesně doladíš s živým náhledem.\n• Přepínačem „Vystřihnout červené“ / „Ponechat jen výběr“ zvolíš, zda vyhodíš střed nebo ořízneš kraje.\n• Tlačítkem „Vystřihnout“ výřez potvrdíš (můžeš tak vyřezat i více míst za sebou), nebo rovnou klepni na „Uložit“.</string>
     <string name="readme_modes_title">4 režimy editoru</string>
-    <string name="readme_modes_body">1. Střih videa (MP4): Vystřižení úseků, ořez a spojení více videí (velikost a otočení se automaticky přizpůsobí prvnímu videu).\n2. Samostatný MP3 editor (MP3): Vystřižení a spojení libovolných MP3 souborů s přehlednou křivkou zvuku.\n3. Video + zvuk (MP3): Střih videa s přidáním hudby na pozadí, posunem začátku a vyvážením hlasitosti originálu i MP3.\n4. Extraktor MP3 z videa (MP3): Načte video (volitelně ho zkrátíš nebo vystřihneš části) a uloží jeho zvukovou stopu rovnou jako MP3.</string>
+    <string name="readme_modes_body">1. Střih videa (MP4): Vystřižení úseků, ořez a spojení více videí (velikost a otočení se automaticky přizpůsobí prvnímu videu).\n2. Samostatný MP3 editor (MP3): Vystřižení a spojení libovolných MP3 souborů s přehlednou křivkou zvuku.\n3. Video + zvuk (MP3): Střih videa s přidáním hudby na pozadí, posunem začátku a vyvážením hlasitosti originálu i MP3.\n4. Extraktor MP3 z videa (MP3): Načte video (volitelně ho zkrátíš nebo vystřihneš části) a uloží jeho zvukovou stopu rovnou jako MP3.\n5. AI střih (Experimentální, 100% offline): Lokálně přes FFmpeg analyzuje ticho, černé snímky, zamrzlé scény, jas a hlasitost (bez API), předem popíše všechny kroky, umožní je zapnout/vypnout a uloží novou kopii bez zásahu do originálu.</string>
     <string name="readme_tips_title">Export na pozadí, motiv a jazyk</string>
     <string name="readme_tips_body">• Export běží na pozadí s ukazatelem postupu v notifikační liště.\n• Světlý / tmavý / systémový motiv i jazyk CZ ↔ EN přepneš kdykoli v horní liště domovské obrazovky.\n• V sekci Poslední exporty můžeš uložené soubory hned přehrát, sdílet nebo odebrat.</string>
+
+    <!-- AI Auto-Edit (Experimental, offline) -->
+    <string name="ai_offline_notice">100% offline (bez API) • Původní soubor zůstane zcela nedotčen</string>
+    <string name="ai_pick_video_hint">Vyber video z telefonu. ClipCraft ho lokálně zanalyzuje a před sestříháním přesně popíše, jaké úpravy chystá.</string>
+    <string name="ai_change_video">Změnit video</string>
+    <string name="ai_reanalyze">Zanalyzovat znovu</string>
+    <string name="ai_preset_label">Styl střihu</string>
+    <string name="ai_preset_balanced">Vyvážený</string>
+    <string name="ai_preset_dynamic">Dynamický</string>
+    <string name="ai_preset_cleanup">Vyčištění</string>
+    <string name="ai_analyzing_title">Lokálně analyzuji video…</string>
+    <string name="ai_stage_loading">Načítám informace o videu…</string>
+    <string name="ai_stage_audio">Hledám tiché pasáže a hlasitost…</string>
+    <string name="ai_stage_visual">Detekuji černé snímky, statiku a změny scén…</string>
+    <string name="ai_stage_color">Vyhodnocuji jas, kontrast a barvy…</string>
+    <string name="ai_stage_plan">Sestavuji přehled plánovaných kroků…</string>
+    <string name="ai_plan_header">Kroky, které AI hodlá udělat (před sestříháním)</string>
+    <string name="ai_plan_subtitle">Před uložením nové kopie můžeš libovolný krok zapnout nebo vypnout.</string>
+    <string name="ai_summary_title">Shrnutí výsledku</string>
+    <string name="ai_summary_stats">%1$s → %2$s (-%3$d%%)</string>
+    <string name="ai_summary_clips">Výsledných částí: %1$d</string>
+    <string name="ai_scenes_detected">Detekováno změn scén: %1$d</string>
+    <string name="ai_guardrail_notice">Bezpečnostní pojistka aktivována: navrhované střihy by odstranily příliš velkou část videa, proto je zachováno celé.</string>
+    <string name="ai_step_black_title">Odstranit černé snímky</string>
+    <string name="ai_step_black_desc">Nalezeno %1$d tmavých/černých úseků v celkové délce %2$s.</string>
+    <string name="ai_step_silence_title">Zkrátit dlouhé ticho</string>
+    <string name="ai_step_silence_desc">Nalezeno %1$d tichých úseků v celkové délce %2$s (zachovává přirozené pauzy).</string>
+    <string name="ai_step_freeze_title">Odstranit statické záběry</string>
+    <string name="ai_step_freeze_desc">Nalezeno %1$d zamrzlých/neměnných úseků v celkové délce %2$s.</string>
+    <string name="ai_step_color_title">Vyvážit expozici a barvy</string>
+    <string name="ai_step_color_desc">Jas %1$+.0f%% • Kontrast %2$.2f× • Sytost %3$.2f×</string>
+    <string name="ai_step_sharpen_title">Jemné doostření detailů</string>
+    <string name="ai_step_sharpen_desc">Aplikuje šetrný filtr FFmpeg unsharp pro čistší obraz z mobilu.</string>
+    <string name="ai_step_loudnorm_title">Vyrovnat hlasitost zvuku</string>
+    <string name="ai_step_loudnorm_desc">Normalizuje zvuk na -16 LUFS (naměřeno průměr %1$.1f dB, špička %2$.1f dB).</string>
+    <string name="ai_step_fades_title">Přidat plynulý náběh a závěr</string>
+    <string name="ai_step_fades_desc">Přidá jemné zatmění a ztlumení obrazu i zvuku (%1$d ms).</string>
+    <string name="ai_step_clean_title">Video je už dobře sestříhané</string>
+    <string name="ai_step_clean_desc">Nebylo zjištěno žádné výrazné ticho, černé snímky ani problém s expozicí. Původní tempo zůstane zachováno.</string>
+    <string name="ai_ranges_preview">Úseky k vystřižení: %1$s</string>
+    <string name="ai_apply_and_save">Použít AI střih a uložit</string>
+    <string name="ai_error_analysis">Vybrané video se nepodařilo lokálně zanalyzovat.</string>
+    <string name="ai_unsaved_leave_body">Aktuální AI analýza a plán úprav budou zahozeny. Původní video zůstane nedotčené.</string>
 </resources>

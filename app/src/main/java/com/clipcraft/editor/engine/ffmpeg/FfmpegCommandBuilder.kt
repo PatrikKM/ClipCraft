@@ -143,12 +143,62 @@ object FfmpegCommandBuilder {
             finalAudioLabel = "[origa]"
         }
 
+        val enh = state.enhancement
+        val totalOutputMs = state.totalDurationMs
+        val applyFades = enh != null && enh.fadeInOutMs > 0L && totalOutputMs >= enh.fadeInOutMs * 3L
+
+        val finalVideoLabel: String
+        if (enh != null && (enh.hasEqFilter || enh.unsharpEnabled || applyFades)) {
+            val vFilters = mutableListOf<String>()
+            if (enh.hasEqFilter) {
+                val b = String.format(Locale.US, "%.2f", enh.brightness.coerceIn(-0.3f, 0.3f))
+                val c = String.format(Locale.US, "%.2f", enh.contrast.coerceIn(0.7f, 1.5f))
+                val s = String.format(Locale.US, "%.2f", enh.saturation.coerceIn(0.5f, 1.6f))
+                vFilters.add("eq=brightness=$b:contrast=$c:saturation=$s")
+            }
+            if (enh.unsharpEnabled) {
+                vFilters.add("unsharp=5:5:0.45:5:5:0.0")
+            }
+            if (applyFades) {
+                val fadeSec = formatSeconds(enh.fadeInOutMs)
+                val outStartSec = formatSeconds(totalOutputMs - enh.fadeInOutMs)
+                vFilters.add("fade=t=in:st=0:d=$fadeSec")
+                vFilters.add("fade=t=out:st=$outStartSec:d=$fadeSec")
+            }
+            vFilters.add("format=yuv420p")
+            filterParts.add("[vout]${vFilters.joinToString(",")}[vfinal]")
+            finalVideoLabel = "[vfinal]"
+        } else {
+            finalVideoLabel = "[vout]"
+        }
+
+        val mappedAudioLabel: String
+        val anyAudioTrack = state.segments.any { it.hasAudio } || overlay != null
+        val applyLoudnorm = enh != null && enh.normalizeAudio && anyAudioTrack
+        if (enh != null && (applyLoudnorm || applyFades)) {
+            val aFilters = mutableListOf<String>()
+            if (applyLoudnorm) {
+                aFilters.add("loudnorm=I=-16:TP=-1.5:LRA=11")
+                aFilters.add("aresample=48000")
+            }
+            if (applyFades) {
+                val fadeSec = formatSeconds(enh.fadeInOutMs)
+                val outStartSec = formatSeconds(totalOutputMs - enh.fadeInOutMs)
+                aFilters.add("afade=t=in:st=0:d=$fadeSec")
+                aFilters.add("afade=t=out:st=$outStartSec:d=$fadeSec")
+            }
+            filterParts.add("$finalAudioLabel${aFilters.joinToString(",")}[afinal]")
+            mappedAudioLabel = "[afinal]"
+        } else {
+            mappedAudioLabel = finalAudioLabel
+        }
+
         args.add("-filter_complex")
         args.add(filterParts.joinToString(";"))
         args.add("-map")
-        args.add("[vout]")
+        args.add(finalVideoLabel)
         args.add("-map")
-        args.add(finalAudioLabel)
+        args.add(mappedAudioLabel)
         args.add("-c:v")
         args.add("libx264")
         args.add("-preset")
